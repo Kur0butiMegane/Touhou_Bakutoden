@@ -3,7 +3,7 @@
 // ホスト／ゲスト接続、ルームID管理、BUILD_GUID 検証、状態同期・入力送信を行います。
 // ============================================================
 
-const BUILD_GUID='9338710d-252d-4298-a21a-c315505f96fe', NET={
+const BUILD_GUID='6559397b-37fd-481d-8669-e8efed48ba58', NET={
   peer:null, conn:null, conns:{
   }, names:{
   }, cfg:null, name:'', role:'', id:'', rm:'', ok:0, ping:0, lastRx:0, log:[], pid:0, seq:0, on:0, _st:0, _it:0, _onOpen:null

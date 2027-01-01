@@ -174,10 +174,8 @@ function drwCanvasUI() {
       uiTxt((sel?'▶':'')+lb, x+w/2, y+h/2, 11, '#fef08a');
       _addH(x, y, w, h, fn)
     };
-    uiBox(10, 14, 94, 26, '#240e18', '#d4af37', 1.5);
-    uiTxt('ビルドID', 57, 27, 11, '#fef08a');
-    _addH(10, 14, 94, 26, ()=> {
-      if(typeof sfxOk=='function')sfxOk(); if(typeof msgBox=='function')msgBox('Build GUID:\n9338710d-252d-4298-a21a-c315505f96fe')
+    btn(10, 14, 94, 26, 'ビルドID', TITLE_SEL==6, ()=> {
+      setTitleSel(6); if(typeof sfxOk=='function')sfxOk(); if(typeof msgBox=='function')msgBox('Build GUID:\n6559397b-37fd-481d-8669-e8efed48ba58')
     });
     uiTxt('☯', 240, 56, 28, '#f5d076');
     uiBox(120, 80, 240, 2, '#d4af37');
