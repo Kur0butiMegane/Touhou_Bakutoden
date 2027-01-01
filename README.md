@@ -1,2 +1,2 @@
-# Touhou_Bakutoden
+# 東方爆戦伝
 東方Project二次創作フリーゲーム
