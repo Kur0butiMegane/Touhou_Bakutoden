@@ -1,0 +1,217 @@
+{
+    "bgm/eientei.mp3":  {
+                            "offset":  0,
+                            "size":  1022169,
+                            "mime":  "audio/mpeg"
+                        },
+    "bgm/hakugyoku.mp3":  {
+                              "offset":  1022169,
+                              "size":  1321955,
+                              "mime":  "audio/mpeg"
+                          },
+    "bgm/hakurei.mp3":  {
+                            "offset":  2344124,
+                            "size":  1079908,
+                            "mime":  "audio/mpeg"
+                        },
+    "bgm/kouma.mp3":  {
+                          "offset":  3424032,
+                          "size":  1504831,
+                          "mime":  "audio/mpeg"
+                      },
+    "bgm/magic.mp3":  {
+                          "offset":  4928863,
+                          "size":  824863,
+                          "mime":  "audio/mpeg"
+                      },
+    "bgm/mistlake.mp3":  {
+                             "offset":  5753726,
+                             "size":  1769410,
+                             "mime":  "audio/mpeg"
+                         },
+    "bgm/moriya.mp3":  {
+                           "offset":  7523136,
+                           "size":  1243880,
+                           "mime":  "audio/mpeg"
+                       },
+    "bgm/result.mp3":  {
+                           "offset":  8767016,
+                           "size":  591340,
+                           "mime":  "audio/mpeg"
+                       },
+    "bgm/select.mp3":  {
+                           "offset":  9358356,
+                           "size":  936087,
+                           "mime":  "audio/mpeg"
+                       },
+    "bgm/title.mp3":  {
+                          "offset":  10294443,
+                          "size":  909220,
+                          "mime":  "audio/mpeg"
+                      },
+    "bgm/youkai.mp3":  {
+                           "offset":  11203663,
+                           "size":  1374364,
+                           "mime":  "audio/mpeg"
+                       },
+    "credit.txt":  {
+                       "offset":  12578027,
+                       "size":  1042,
+                       "mime":  "text/plain"
+                   },
+    "se/sfxBlockDrop.mp3":  {
+                                "offset":  12579069,
+                                "size":  8777,
+                                "mime":  "audio/mpeg"
+                            },
+    "se/sfxBomb.mp3":  {
+                           "offset":  12587846,
+                           "size":  9116,
+                           "mime":  "audio/mpeg"
+                       },
+    "se/sfxCd1.mp3":  {
+                          "offset":  12596962,
+                          "size":  3888,
+                          "mime":  "audio/mpeg"
+                      },
+    "se/sfxCd2.mp3":  {
+                          "offset":  12600850,
+                          "size":  3264,
+                          "mime":  "audio/mpeg"
+                      },
+    "se/sfxCd3.mp3":  {
+                          "offset":  12604114,
+                          "size":  3744,
+                          "mime":  "audio/mpeg"
+                      },
+    "se/sfxClock.mp3":  {
+                            "offset":  12607858,
+                            "size":  6405,
+                            "mime":  "audio/mpeg"
+                        },
+    "se/sfxFakeBomb.mp3":  {
+                               "offset":  12614263,
+                               "size":  3296,
+                               "mime":  "audio/mpeg"
+                           },
+    "se/sfxFinish.mp3":  {
+                             "offset":  12617559,
+                             "size":  6435,
+                             "mime":  "audio/mpeg"
+                         },
+    "se/sfxFlagEnd.mp3":  {
+                              "offset":  12623994,
+                              "size":  4903,
+                              "mime":  "audio/mpeg"
+                          },
+    "se/sfxFlagSpawn.mp3":  {
+                                "offset":  12628897,
+                                "size":  5169,
+                                "mime":  "audio/mpeg"
+                            },
+    "se/sfxFreeze.mp3":  {
+                             "offset":  12634066,
+                             "size":  9022,
+                             "mime":  "audio/mpeg"
+                         },
+    "se/sfxGo.mp3":  {
+                         "offset":  12643088,
+                         "size":  4943,
+                         "mime":  "audio/mpeg"
+                     },
+    "se/sfxKamikaze.mp3":  {
+                               "offset":  12648031,
+                               "size":  8802,
+                               "mime":  "audio/mpeg"
+                           },
+    "se/sfxKnife.mp3":  {
+                            "offset":  12656833,
+                            "size":  2947,
+                            "mime":  "audio/mpeg"
+                        },
+    "se/sfxLeaf.mp3":  {
+                           "offset":  12659780,
+                           "size":  8802,
+                           "mime":  "audio/mpeg"
+                       },
+    "se/sfxMindshaker.mp3":  {
+                                 "offset":  12668582,
+                                 "size":  8470,
+                                 "mime":  "audio/mpeg"
+                             },
+    "se/sfxMs.mp3":  {
+                         "offset":  12677052,
+                         "size":  26471,
+                         "mime":  "audio/mpeg"
+                     },
+    "se/sfxMushroomSpawn.mp3":  {
+                                    "offset":  12703523,
+                                    "size":  1513,
+                                    "mime":  "audio/mpeg"
+                                },
+    "se/sfxOrb.mp3":  {
+                          "offset":  12705036,
+                          "size":  4933,
+                          "mime":  "audio/mpeg"
+                      },
+    "se/sfxOrbMove.mp3":  {
+                              "offset":  12709969,
+                              "size":  2201,
+                              "mime":  "audio/mpeg"
+                          },
+    "se/sfxPichuun.mp3":  {
+                              "offset":  12712170,
+                              "size":  6460,
+                              "mime":  "audio/mpeg"
+                          },
+    "se/sfxPillar.mp3":  {
+                             "offset":  12718630,
+                             "size":  5374,
+                             "mime":  "audio/mpeg"
+                         },
+    "se/sfxSakura.mp3":  {
+                             "offset":  12724004,
+                             "size":  1757,
+                             "mime":  "audio/mpeg"
+                         },
+    "se/sfxSakuraSpawn.mp3":  {
+                                  "offset":  12725761,
+                                  "size":  1482,
+                                  "mime":  "audio/mpeg"
+                              },
+    "se/sfxSlash.mp3":  {
+                            "offset":  12727243,
+                            "size":  9169,
+                            "mime":  "audio/mpeg"
+                        },
+    "se/sfxSpell.mp3":  {
+                            "offset":  12736412,
+                            "size":  20623,
+                            "mime":  "audio/mpeg"
+                        },
+    "se/sfxSpore.mp3":  {
+                            "offset":  12757035,
+                            "size":  1757,
+                            "mime":  "audio/mpeg"
+                        },
+    "se/sfxTornado.mp3":  {
+                              "offset":  12758792,
+                              "size":  12240,
+                              "mime":  "audio/mpeg"
+                          },
+    "se/sfxWarp.mp3":  {
+                           "offset":  12771032,
+                           "size":  9948,
+                           "mime":  "audio/mpeg"
+                       },
+    "se/sfxWater.mp3":  {
+                            "offset":  12780980,
+                            "size":  2958,
+                            "mime":  "audio/mpeg"
+                        },
+    "se/sfxYmLine.mp3":  {
+                             "offset":  12783938,
+                             "size":  4414,
+                             "mime":  "audio/mpeg"
+                         }
+}

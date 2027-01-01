@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+  <html lang=ja>
+    <head>
+      <meta charset=UTF-8>
+      <meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+      <title>
+        東方爆闘劇
+      </title>
+      <link rel="stylesheet" href="style.css?v=9338710d-252d-4298-a21a-c315505f96fe">
+      <meta name="theme-color" content="#14060c">
+        <!-- PWA 設定 -->
+  <link rel="manifest" href="manifest.json?v=9338710d-252d-4298-a21a-c315505f96fe">
+      <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+      <link rel="apple-touch-icon" href="icons/icon-192.png">
+    </head>
+    <body>
+        <!-- ゲーム画面ルートコンテナ（十字キー / Canvas / ABボタン） -->
+  <div id=g>
+        <div class=p>
+          <div id=d>
+            <div id=u class=db data-k=ArrowUp>
+            </div>
+            <div id=dn class=db data-k=ArrowDown>
+            </div>
+            <div id=l class=db data-k=ArrowLeft>
+            </div>
+            <div id=r class=db data-k=ArrowRight>
+            </div>
+          </div>
+        </div>
+        <div id=sc>
+          <canvas id=c width=480 height=392>
+        </canvas>
+      </div>
+      <div class=p>
+        <div id=b>
+          <div id=bb class=bt data-k=x>
+            B
+          </div>
+          <div id=ba class=bt data-k=z>
+            A
+          </div>
+        </div>
+      </div>
+    </div>
+      <!-- ゲームスクリプト読み込み（依存順） -->
+  <script src="js/constants.js?v=9338710d-252d-4298-a21a-c315505f96fe"></script>
+    <script src="js/utils.js?v=9338710d-252d-4298-a21a-c315505f96fe"></script>
+    <script src="js/init.js?v=9338710d-252d-4298-a21a-c315505f96fe"></script>
+    <script src="js/ai.js?v=9338710d-252d-4298-a21a-c315505f96fe"></script>
+    <script src="js/update.js?v=9338710d-252d-4298-a21a-c315505f96fe"></script>
+    <script src="js/audio.js?v=9338710d-252d-4298-a21a-c315505f96fe"></script>
+    <script src="js/ui.js?v=9338710d-252d-4298-a21a-c315505f96fe"></script>
+    <script src="js/draw.js?v=9338710d-252d-4298-a21a-c315505f96fe"></script>
+    <script src="js/input.js?v=9338710d-252d-4298-a21a-c315505f96fe"></script>
+      <!-- オンラインマルチプレイ用 PeerJS & 通信モジュール -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <script src="js/net.js?v=9338710d-252d-4298-a21a-c315505f96fe"></script>
+    <script src="js/main.js?v=9338710d-252d-4298-a21a-c315505f96fe"></script>
+    <script>
+      if('serviceWorker'in navigator)addEventListener('load', ()=>navigator.serviceWorker.register('sw.js?v=9338710d-252d-4298-a21a-c315505f96fe').catch(()=> {
+      }))
+
+    </script>
+  </body>
+</html>

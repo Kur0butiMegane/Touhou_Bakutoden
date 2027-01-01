@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>東方爆闘劇 取扱説明書</title>
+<style>
+  :root {
+    --bg: #14080e;
+    --surface: #1e0d15;
+    --surface-alt: #28121d;
+    --border: #4a2436;
+    --accent: #e03e4b;
+    --gold: #e5b84b;
+    --text: #f3ecee;
+    --muted: #b8a3ac;
+    --radius: 10px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 15px;
+  }
+
+  /* Layout */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px 64px;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #2a0d18 0%, #14080e 65%, #1d1024 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 56px 20px 48px;
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    border: 1px solid rgba(229, 184, 75, 0.45);
+    background: rgba(229, 184, 75, 0.08);
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .hero-sub {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 600px;
+    margin: 0 auto 20px;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 20px;
+    font-size: 13px;
+    color: var(--gold);
+  }
+
+  /* Sticky Nav */
+  .toc-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(20, 8, 14, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+
+  .toc-nav ul {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    list-style: none;
+    justify-content: center;
+  }
+
+  .toc-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 0.15s;
+  }
+
+  .toc-nav a:hover {
+    color: var(--gold);
+  }
+
+  /* Sections */
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    margin-bottom: 24px;
+    scroll-margin-top: 64px;
+  }
+
+  section h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  section h2 .num {
+    font-size: 12px;
+    font-weight: 700;
+    color: #14080e;
+    background: var(--gold);
+    padding: 2px 9px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    color: var(--gold);
+    margin: 22px 0 10px;
+  }
+
+  p + p {
+    margin-top: 10px;
+  }
+
+  /* Callouts */
+  .callout {
+    border-left: 4px solid var(--gold);
+    background: var(--surface-alt);
+    padding: 14px 16px;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    margin-top: 16px;
+    font-size: 14px;
+  }
+
+  .callout.warn {
+    border-left-color: var(--accent);
+  }
+
+  .callout strong {
+    color: #fff;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    margin-top: 10px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 520px;
+  }
+
+  th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--surface-alt);
+    color: var(--gold);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  /* Cards Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+
+  .card {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .card p {
+    font-size: 13.5px;
+    color: #dfd2d7;
+    line-height: 1.65;
+  }
+
+  .ruby {
+    font-size: 11.5px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* Key badges */
+  kbd {
+    display: inline-block;
+    padding: 2px 7px;
+    font-size: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #fff;
+    background: #3a1c2a;
+    border: 1px solid #6b3850;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  /* Steps */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .step {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+
+  .step-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+
+  .step-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .step p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* FAQ */
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+  }
+
+  .faq-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .faq-q {
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .faq-a {
+    font-size: 14px;
+    color: #e6d8dd;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12.5px;
+    padding: 16px 0 8px;
+  }
+
+  /* Print styles */
+  @media print {
+    body {
+      background: #fff;
+      color: #111;
+    }
+    .toc-nav { display: none; }
+    .hero {
+      background: #fff;
+      color: #111;
+      border-bottom: 2px solid #8b1e24;
+      padding: 20px 0;
+    }
+    .hero h1, section h2, .card-title, .step-title { color: #111; }
+    .hero-sub, .ruby, .card p, .step p, .faq-a, footer { color: #333; }
+    section, .card, .step, .callout {
+      background: #fff;
+      border-color: #bbb;
+      break-inside: avoid;
+    }
+    th { background: #eee; color: #111; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-badge">HTML5 / PWA ACTION GAME</div>
+  <h1>東方爆闘劇</h1>
+  <p class="hero-sub">幻想郷の少女たちが繰り広げる、最大4人対戦・爆風とスペルカードの乱れ撃ち！</p>
+  <div class="hero-meta">
+    <span>プレイ人数：1〜4人（CPU・オンライン対応）</span>
+    <span>ジャンル：弾幕爆裂対戦アクション</span>
+    <span>対応：PCブラウザ / PWA</span>
+  </div>
+</header>
+
+<nav class="toc-nav" aria-label="目次">
+  <ul>
+    <li><a href="#story">ものがたり</a></li>
+    <li><a href="#controls">操作方法</a></li>
+    <li><a href="#modes">進め方・モード</a></li>
+    <li><a href="#characters">キャラクター</a></li>
+    <li><a href="#stages">ステージ</a></li>
+    <li><a href="#items">アイテム・通信対戦</a></li>
+    <li><a href="#faq">Q&amp;A</a></li>
+  </ul>
+</nav>
+
+<main class="container">
+
+  <section id="story">
+    <h2><span class="num">01</span>ものがたり</h2>
+    <p>ある日、幻想郷の少女たちのあいだに、とんでもないウワサが駆けめぐりました。</p>
+    <p>「次の東方Projectの主役の座、まだ空いてるらしいぞ！」</p>
+    <p>いつも主役を張っている博麗霊夢も、そろそろ自分が主役だと言い張る霧雨魔理沙も、ここぞとばかりに名乗りを上げた早苗・咲夜・妖夢・チルノ・鈴仙・射命丸文も、みんな目がキラキラ。「次の主人公は私だッ！」と叫んで、なぜかその辺に転がっていたボムとスペルカードを手に取ります。</p>
+    <p>ルール無用のアピール合戦はあっという間にヒートアップ！紅魔館から白玉楼まで、幻想郷じゅうの名所を吹き飛ばす、爆風とスペルカードのハチャメチャ大乱闘がいま始まります！</p>
+
+    <div class="callout warn">
+      <strong>プレイ時の注意：</strong>オンライン対戦ではホストとゲストの「ビルドID」が一致している必要があります。また、BGMや効果音が出ない場合は、画面をクリックまたはキーを押して音声再生を許可してください。
+    </div>
+    <div class="callout">
+      <strong>ビルドIDの確認：</strong>タイトル画面の左上にある「ビルドID」ボタンを押すと、現在のバージョン（GUID）を確認できます。お友だちと対戦する際は、お互いのIDが一致しているか最初に確かめてみましょう。
+    </div>
+  </section>
+
+  <section id="controls">
+    <h2><span class="num">02</span>操作方法と画面表示</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>操作</th>
+            <th>キーボード</th>
+            <th>ゲームパッド</th>
+            <th>役割・効果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>移動 ／ カーソル</td>
+            <td><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></td>
+            <td>十字キー ／ スティック</td>
+            <td>キャラクターを4方向に動かします。メニューでは項目を選びます。</td>
+          </tr>
+          <tr>
+            <td>Aボタン（決定／ボム）</td>
+            <td><kbd>Z</kbd> ／ <kbd>Enter</kbd></td>
+            <td>Aボタン</td>
+            <td>足元にボムを置きます。メニューでは決定します。</td>
+          </tr>
+          <tr>
+            <td>Bボタン（戻る）</td>
+            <td><kbd>X</kbd> ／ <kbd>Backspace</kbd></td>
+            <td>Bボタン</td>
+            <td>メニューでキャンセル・前の画面に戻ります。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px; color:var(--muted); margin-top:8px;">※ ウィンドウからフォーカスが外れた際は、誤入力を防ぐため入力状態が自動リセットされます。</p>
+
+    <h3>画面表示（HUD）の見かた</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>表示項目</th>
+            <th>説明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>残り時間</td>
+            <td>試合の制限時間（初期値：90秒）です。0秒になるとサドンデスや判定に移ります。</td>
+          </tr>
+          <tr>
+            <td>各プレイヤーアイコン</td>
+            <td>P1〜P4のキャラクター顔アイコンと現在の生存・KO状態、所持スコアを表示します。</td>
+          </tr>
+          <tr>
+            <td>ビルドIDボタン（タイトル左上）</td>
+            <td>クリックするとビルド識別子（GUID）を表示します。最新版の確認に使います。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="modes">
+    <h2><span class="num">03</span>ゲームの進め方・3つの対戦モード</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-label">STEP 1</div>
+        <div class="step-title">タイトル画面</div>
+        <p>「ゲームスタート」「サウンドアルバム」「アイテム図鑑」、四隅の「ビルドID」「音量設定」「デバッグ」「クレジット」から選びます。</p>
+      </div>
+      <div class="step">
+        <div class="step-label">STEP 2</div>
+        <div class="step-title">モード選択</div>
+        <p>下の3つのルールから好きな対戦モードを選びます。</p>
+      </div>
+      <div class="step">
+        <div class="step-label">STEP 3</div>
+        <div class="step-title">プレイヤー設定</div>
+        <p>P1〜P4を「人間（キーボード／パッド／オンライン）」「CPU」「不参加」に設定します。</p>
+      </div>
+      <div class="step">
+        <div class="step-label">STEP 4</div>
+        <div class="step-title">キャラ＆ステージ選択</div>
+        <p>使う少女（全8名）と戦う舞台（全8ステージ＋ランダム）を選んで試合スタート。</p>
+      </div>
+    </div>
+
+    <h3>対戦モード一覧</h3>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:#e03e4b"></span>デスマッチ（BASIC）</div>
+        <p><strong>最後の一人になるまで戦い抜け！</strong> 最も基本となるサバイバル対戦です。ソフトブロックを壊して強化しつつ、爆風やスペルカードでライバルを全員倒したプレイヤーが勝利します。</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:#3b82f6"></span>コンクエスト（CONQUEST）</div>
+        <p><strong>陣地を染め上げろ！</strong> 爆風が通ったマスが自分の陣地カラーに染まります。倒されても一定時間でリスポーンできるため、たくさんボムを置いてフィールドを塗り広げましょう。</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:#22c55e"></span>スナッチ（SNATCH）</div>
+        <p><strong>フラッグを奪え！守れ！奪い返せ！</strong> フィールドに現れるフラッグ（王冠・旗）を奪い合うモードです。旗を持ったまま逃げ切るか、相手を吹き飛ばして奪い取りましょう。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="characters">
+    <h2><span class="num">04</span>登場キャラクター紹介（全8名）</h2>
+    <p>それぞれの少女は「スペルカード」アイテムを取ることで、固有の強力な切り札を発動できます。</p>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:#cf3438"></span>博麗霊夢 <span class="ruby">はくれい れいむ</span></div>
+        <p>楽園の素敵な巫女。バランスの良い紅白の主人公。追尾光弾で敵を包囲する「夢想封印」系の華やかな攻撃を放ちます。</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:#eab308"></span>霧雨魔理沙 <span class="ruby">きりさめ まりさ</span></div>
+        <p>普通の魔法使い。派手で豪快な火力勝負が得意。極太レーザーで直線上の敵とブロックを吹き飛ばす攻撃が持ち味です。</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:#22c55e"></span>東風谷早苗 <span class="ruby">こちや さなえ</span></div>
+        <p>祀られる風の人間。守りも攻めも器用にこなす巫女。風と奇跡の力で戦況を大きく揺さぶります。</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:#3b82f6"></span>十六夜咲夜 <span class="ruby">いざよい さくや</span></div>
+        <p>紅魔館のメイド長。時計を操り、相手の動きを止めるトリッキーな戦法が得意。一瞬の隙を見逃さずに攻めましょう。</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:#10b981"></span>魂魄妖夢 <span class="ruby">こんぱく ようむ</span></div>
+        <p>半人半霊の庭師。鋭い斬撃で前方・周囲を切り裂くスピード＆接近戦のアタッカーです。</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:#38bdf8"></span>チルノ</div>
+        <p>湖の氷精。ステージの床や相手を凍らせる氷結攻撃で、動きを封じて追い詰めるのが得意です。</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:#a855f7"></span>鈴仙 <span class="ruby">れいせん</span></div>
+        <p>狂気の月の兎。波紋を広げて相手の感覚を狂わせる、トリッキーな波動系スペルカードの使い手です。</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:#94a3b8"></span>射命丸文 <span class="ruby">しゃめいまる あや</span></div>
+        <p>幻想郷最速の天狗の記者。風を操り、素早い動きと突風ギミックでライバルを翻弄します。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="stages">
+    <h2><span class="num">05</span>ステージ紹介・特殊ギミック</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ステージ名</th>
+            <th>舞台のようす</th>
+            <th>発生する特殊ギミック</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>博麗神社</strong></td>
+            <td>桜舞う境内の参道。朱色の鳥居と石畳が舞台を彩る。</td>
+            <td>特別なギミックなし。純粋な実力勝負。</td>
+          </tr>
+          <tr>
+            <td><strong>紅魔館</strong></td>
+            <td>深紅の絨毯が敷かれた洋館の広間。赤い月が妖しく照らす。</td>
+            <td>開始30秒後、紅い霧が周期的に視界を覆う。</td>
+          </tr>
+          <tr>
+            <td><strong>魔法の森</strong></td>
+            <td>光るキノコが生い茂る深い森。静かな暗がりで爆戦が始まる。</td>
+            <td>爆風で壊れる胞子キノコが状態異常の胞子を撒く。</td>
+          </tr>
+          <tr>
+            <td><strong>守矢神社</strong></td>
+            <td>青空と雲海に浮かぶ山の神社。御柱と澄んだ石道が特徴。</td>
+            <td>5秒の予告後、神風が全爆弾を吹き飛ばす。</td>
+          </tr>
+          <tr>
+            <td><strong>永遠亭</strong></td>
+            <td>満月に照らされた竹林の屋敷。静寂の庭園を駆け抜けよう。</td>
+            <td>四隅の鳥居が対角線上の鳥居とワープで繋がる。</td>
+          </tr>
+          <tr>
+            <td><strong>霧の湖</strong></td>
+            <td>深い霧に包まれた静かな湖畔。水面と草木の小島を舞台に戦う。</td>
+            <td>光の三妖精のいたずらで偽爆弾・無音・位置入替が発生。</td>
+          </tr>
+          <tr>
+            <td><strong>妖怪の山</strong></td>
+            <td>夕焼けに染まる渓谷と清流。険しい岩肌が戦場を囲む。</td>
+            <td>中央の清流は移動低下。落ち葉の下に物や爆弾が隠れる。</td>
+          </tr>
+          <tr>
+            <td><strong>白玉楼</strong></td>
+            <td>夜桜が咲き誇る冥界の庭園。石段を舞う花びらが印象的。</td>
+            <td>開始30秒後に現れる桜の紋章で強力な桜花ボムが使える。</td>
+          </tr>
+          <tr>
+            <td><strong>ランダム</strong></td>
+            <td>全ての舞台からランダムで1つが選ばれて開幕する。</td>
+            <td>選ばれた舞台に応じたギミックが発生する。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="items">
+    <h2><span class="num">06</span>アイテム図鑑・オンライン対戦</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>アイテム名</th>
+            <th>効果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>ボムアップ</strong></td><td>同時に設置できる爆弾の数が1つ増える（最大16個）。</td></tr>
+          <tr><td><strong>ファイヤーアップ</strong></td><td>爆風の射程が1マス伸びる（最大16マス）。</td></tr>
+          <tr><td><strong>スピードアップ</strong></td><td>移動速度が少し上昇する（最大15段階）。</td></tr>
+          <tr><td><strong>ボムキック</strong></td><td>爆弾に向かって歩くと、爆弾を前方に蹴り飛ばせる。</td></tr>
+          <tr><td><strong>貫通ボム</strong></td><td>爆風がソフトブロックを貫通して奥まで届くようになる。</td></tr>
+          <tr><td><strong>リモコンボム</strong></td><td>設置した爆弾をBボタン（X/Bキー）で任意に起爆できる。</td></tr>
+          <tr><td><strong>地雷</strong></td><td>ステージに1つだけ地雷を設置できる。時間経過では爆発せず、他の爆弾の爆風で誘爆する。</td></tr>
+          <tr><td><strong>ドクロ</strong></td><td>取ると移動低下・火力最小・操作反転・自動設置のいずれかの悪影響を受ける。</td></tr>
+          <tr><td><strong>スペルカード</strong></td><td>取ると自機固有のスペルカードを発動する。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>オンライン対戦のしかた（PeerJS / 最大4人）</h3>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">ホスト（部屋を作る）</div>
+        <p>プレイヤー設定で空いた枠を「オンライン」にして待機画面へ進むと、<strong>6桁のルームID</strong>が自動発行されます。この番号を友だちに伝えてください。</p>
+      </div>
+      <div class="card">
+        <div class="card-title">ゲスト（参加する）</div>
+        <p>「オンライン参加」を選び、プレイヤー名とホストから聞いた<strong>6桁のルームID</strong>を入力して接続ボタンを押します。</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>PWA（アプリ化）対応：</strong>対応ブラウザのメニューから「ホーム画面に追加」または「アプリをインストール」を選ぶと、専用ウィンドウで快適に起動できます。
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2><span class="num">07</span>困ったときは（Q&amp;A）</h2>
+    <div class="faq-item">
+      <div class="faq-q">Q. ルームIDが「生成中...」のまま進みません。</div>
+      <div class="faq-a">A. インターネット接続が有効か確認し、ハードリロード（<kbd>Ctrl</kbd> + <kbd>F5</kbd>）で最新ファイルが読み込まれているか確かめてください。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 「接続先のビルドIDが異なります」と表示されて入れません。</div>
+      <div class="faq-a">A. ホストとゲストでゲームのバージョンが違っています。タイトル左上の「ビルドID」を確認し、全員同じバージョンのファイルを使用してください。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 音（BGM／SE）が鳴りません。</div>
+      <div class="faq-a">A. ブラウザの仕様により、最初は画面をクリックするかキーを押すまで音が出ないことがあります。音量設定画面のスライダーもあわせてご確認ください。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. ゲームパッドが反応しません。</div>
+      <div class="faq-a">A. パッドを接続したあと、どれかボタンを押してからゲームウィンドウをクリック（フォーカス）して認識させてください。</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  東方爆闘劇 取扱説明書 ／ 発行：2027年1月
+</footer>
+
+</body>
+</html>
