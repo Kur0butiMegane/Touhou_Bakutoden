@@ -3,3 +3,5 @@
 
 ↓↓プレイはこちらから↓↓  
 https://kur0butimegane.github.io/Touhou_Bakutoden/
+
+ゲーム画面が表示されない場合はCtrl + F5によるハードリロードをお試しください。
