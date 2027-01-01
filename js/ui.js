@@ -241,7 +241,7 @@ function renderCodex() {
 let _noCur=0, ALB_SEL=0;
 // タイトル画面のカーソル位置を更新する
 function setTitleSel(n) {
-  TITLE_SEL=_setSel(TITLE_SEL, n, 0, 5, !_noCur)
+  TITLE_SEL=_setSel(TITLE_SEL, n, 0, 6, !_noCur)
 }
 // サウンドアルバム画面のカーソル位置を更新する
 function setAlbSel(n) {
@@ -371,10 +371,10 @@ function handleMenuKey(k, dev) {
   }
   const isOk=k=='z'||k=='Enter', isBack=k=='x'||k=='Escape';
   if(ST==0) {
-    if(k=='ArrowUp')setTitleSel([3, 0, 1, 5, 2, 2][TITLE_SEL]);
-    else if(k=='ArrowDown')setTitleSel([1, 2, 4, 0, 3, 3][TITLE_SEL]);
-    else if(k=='ArrowLeft')setTitleSel([4, 4, 4, 0, 4, 4][TITLE_SEL]);
-    else if(k=='ArrowRight')setTitleSel([3, 3, 5, 3, 5, 5][TITLE_SEL]);
+    if(k=='ArrowUp')setTitleSel([6, 0, 1, 5, 2, 2, 4][TITLE_SEL]);
+    else if(k=='ArrowDown')setTitleSel([1, 2, 4, 0, 6, 3, 0][TITLE_SEL]);
+    else if(k=='ArrowLeft')setTitleSel([6, 4, 4, 6, 4, 4, 6][TITLE_SEL]);
+    else if(k=='ArrowRight')setTitleSel([3, 3, 5, 3, 5, 5, 3][TITLE_SEL]);
     else if(isOk) {
       sfxOk();
       if(TITLE_SEL==0) {
@@ -386,9 +386,9 @@ function handleMenuKey(k, dev) {
         openCodex()
       } else if(TITLE_SEL==3)openVol();
       else if(TITLE_SEL==4) {
-        TEST_MODE=1;
-        openCharSelect()
-      } else openCredits()
+        window.open('manual.html', '_blank', 'noopener')
+      } else if(TITLE_SEL==5)openCredits();
+      else if(typeof msgBox=='function')msgBox('Build GUID:\n6559397b-37fd-481d-8669-e8efed48ba58')
     }
   } else if(ST==5||ST==8) {
     if(isOk||isBack)backToTitle()
